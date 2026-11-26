@@ -6,12 +6,13 @@ import {
   TOKEN_PROGRAM_ID
 } from '@solana/spl-token';
 
-const HELIUS = 'https://mainnet.helius-rpc.com/?api-key=45c09379-40fc-49f0-93a0-733d9d41d1a4';
+// Solana RPC. VITE_* values are PUBLIC in the browser bundle: never put a secret key here.
+const SOLANA_RPC = import.meta.env.VITE_SOLANA_RPC || 'https://api.mainnet-beta.solana.com';
 const TOKEN_MINT = new PublicKey('DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd');
 const ESCROW = new PublicKey('GynyDkXj8WVdP7XDL1nTekF7Azv7ebxA7RCMnY3a3tSu');
 const DECIMALS = 6;
 
-export const connection = new Connection(HELIUS, 'confirmed');
+export const connection = new Connection(SOLANA_RPC, 'confirmed');
 
 // Read real FREEDOM token balance for a wallet
 export async function getFreedomBalance(walletAddr) {

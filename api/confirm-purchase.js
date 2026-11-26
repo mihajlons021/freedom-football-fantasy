@@ -1,6 +1,7 @@
 import { Connection, PublicKey } from '@solana/web3.js';
 
-const HELIUS = 'https://mainnet.helius-rpc.com/?api-key=45c09379-40fc-49f0-93a0-733d9d41d1a4';
+// Server-side RPC endpoint from Vercel env (never commit API keys).
+const RPC_URL = process.env.RPC_URL || 'https://api.mainnet-beta.solana.com';
 const TOKEN_MINT = 'DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd';
 const ESCROW    = 'GynyDkXj8WVdP7XDL1nTekF7Azv7ebxA7RCMnY3a3tSu';
 
@@ -18,7 +19,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const connection = new Connection(HELIUS, 'confirmed');
+    const connection = new Connection(RPC_URL, 'confirmed');
 
     // Wait for transaction to be confirmed
     let tx = null;
