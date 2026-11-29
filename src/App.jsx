@@ -499,10 +499,10 @@ export default function FFF(){
 
   // Real FREEDOM token spend — transfers to escrow on-chain
   const spend=async(amt,lbl,mut)=>{
-    if(!wallet.on||!wallet.addr){notify("Connect Phantom wallet first!","e");return false;}
+    if(!wallet.on||!wallet.addr){notify("Connect your wallet first!","e");return false;}
     if(wallet.balance<amt){notify(`Insufficient FREEDOM tokens! Need ${ftf(amt)} FT, have ${ftf(wallet.balance)} FT`,"e");return false;}
     setTxPending(true);
-    notify(`Sending ${ftf(amt)} FT to escrow… confirm in Phantom 🟣`,"i");
+    notify(`Sending ${ftf(amt)} FT to escrow… confirm in your wallet 🟣`,"i");
     try{
       const fee=Math.floor(amt*PRIZE_PCT);
       const result=await transferToEscrow(wallet.addr,amt);
@@ -545,7 +545,7 @@ export default function FFF(){
 
   const buyClub=async(club)=>{
     if(G.myClubId){notify("You already own a club!","e");return;}
-    if(!wallet.on){notify("Connect Phantom first!","e");return;}
+    if(!wallet.on){notify("Connect your wallet first!","e");return;}
     const po=(G.purchaseOrder||0)+1;
     const fl=po<=20?"FPL":po<=40?"FCH":"FCL";
     const ok=await spend(club.price,`Bought ${club.name}`,g=>({...g,myClubId:club.id,purchaseOrder:po,
@@ -1440,8 +1440,8 @@ export default function FFF(){
           {txPending&&<div style={{padding:"5px 12px",borderRadius:8,background:"rgba(168,85,247,0.2)",border:"1px solid var(--pu)",fontSize:11,fontFamily:"Orbitron",color:"var(--pu2)",animation:"pu 1s infinite"}}>⏳ TX PENDING…</div>}
           <div className={`wbtn ${wallet.on?"on":""}`} onClick={async()=>{
             if(wallet.loading)return;
-            const sol=window.solana;
-            if(!sol?.isPhantom){notify("Phantom not found! Install at phantom.app","e");return;}
+            const sol=(window.PFWallet?.provider||(window.solana?.isPhantom?window.solana:null));
+            if(!sol){notify("No Solana wallet found.","e");return;}
             try{
               setWallet(w=>({...w,loading:true}));
               const r=await sol.connect();
@@ -1474,7 +1474,7 @@ export default function FFF(){
                 notify(`Welcome back! Your data is loaded. 🏆`,"s");
               }
             }catch(e){setWallet(w=>({...w,loading:false}));notify("Connection cancelled","i");}
-          }}>{wallet.loading?"Connecting…":wallet.on?`✓ ${wallet.addr?.slice(0,4)}…${wallet.addr?.slice(-4)} | ${ftf(wallet.balance)} FT`:"🔗 Connect Phantom"}</div>
+          }}>{wallet.loading?"Connecting…":wallet.on?`✓ ${wallet.addr?.slice(0,4)}…${wallet.addr?.slice(-4)} | ${ftf(wallet.balance)} FT`:"🔗 Connect Wallet"}</div>
         </div>
       </div>
       <div className="lay">

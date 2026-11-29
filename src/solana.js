@@ -32,8 +32,8 @@ export async function transferToEscrow(walletAddr, amountFT) {
   // DEPOSITS_PAUSED (2026-11-06): escrow wallet compromised, do not take deposits.
   return { success: false, error: "Deposits are temporarily paused for maintenance. No tokens were sent. Please try again later." };
   try {
-    const phantom = window.solana;
-    if (!phantom?.isPhantom) throw new Error('Phantom not found');
+    const phantom = (window.PFWallet?.provider||(window.solana?.isPhantom?window.solana:null));
+    if (!phantom) throw new Error('No Solana wallet found');
 
     const sender = new PublicKey(walletAddr);
     const lamports = Math.floor(amountFT * Math.pow(10, DECIMALS));
