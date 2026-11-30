@@ -235,7 +235,8 @@ select.inp option{background:#0e1528}
 @media (max-width:1100px){.squad,.md-grid{grid-template-columns:1fr}.md-feed{height:220px}}
 @media (max-width:900px){
   .v3{grid-template-columns:1fr}.side{display:none}
-  .top{padding:12px 14px}.top h1{font-size:1.35rem}.content{padding:14px 14px 96px}
+  .top{padding:12px 14px}.top .tl{padding-left:62px;min-height:50px}.top h1{font-size:1.35rem}  /* title clears the games menu button (pf-hub, top-left) */
+  .content{padding:14px 14px 96px}
   .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:8px;right:8px;bottom:8px;z-index:40;padding:6px;border-radius:18px;background:rgba(14,21,40,.94);border:1px solid var(--line);backdrop-filter:blur(14px)}
   .mnav button{background:none;border:0;color:var(--mute);font-size:.64rem;font-weight:700;padding:6px 0;border-radius:12px;display:grid;justify-items:center;gap:2px}
   .mnav button span{font-size:1.05rem}.mnav button.on{background:rgba(47,245,154,.12);color:var(--green)}
